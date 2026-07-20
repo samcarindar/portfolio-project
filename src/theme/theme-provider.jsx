@@ -1,0 +1,34 @@
+'use client';
+
+import CssBaseline from '@mui/material/CssBaseline';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
+import { Experimental_CssVarsProvider as CssVarsProvider } from '@mui/material/styles';
+
+import { useSettingsContext } from 'src/components/settings';
+
+import { createTheme } from './create-theme';
+import { schemeConfig } from './scheme-config';
+import { RTL } from './with-settings/right-to-left';
+
+// ----------------------------------------------------------------------
+
+export function ThemeProvider({ children }) {
+  const settings = useSettingsContext();
+
+  // `localeComponents` (MUI locale overrides) is optional — pass undefined
+  // since i18n is not wired into this project.
+  const theme = createTheme(undefined, settings);
+
+  return (
+    <AppRouterCacheProvider options={{ key: 'css' }}>
+      <CssVarsProvider
+        theme={theme}
+        defaultMode={schemeConfig.defaultMode}
+        modeStorageKey={schemeConfig.modeStorageKey}
+      >
+        <CssBaseline />
+        <RTL direction={settings.direction}>{children}</RTL>
+      </CssVarsProvider>
+    </AppRouterCacheProvider>
+  );
+}
